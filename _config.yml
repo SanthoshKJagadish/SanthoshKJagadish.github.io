@@ -5,6 +5,7 @@ title: "Santhosh Kumar Jagadish"
 description: "Data and AI platform leader. Notes from building hands-on with LLMs, agents and RAG."
 url: "https://santhoshkjagadish.github.io"
 repository: "SanthoshKJagadish/SanthoshKJagadish.github.io"
+permalink: /blog/:title/
 
 author:
   name: "Santhosh Kumar Jagadish"

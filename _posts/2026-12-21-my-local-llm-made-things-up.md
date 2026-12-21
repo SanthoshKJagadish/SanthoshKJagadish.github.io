@@ -8,7 +8,9 @@ excerpt: "A small AI model confidently invented a product. Then the same model g
 
 I lead teams that build data and AI platforms used by tens of thousands of people. This month I set up a home AI lab to go hands-on with the technology my teams work with every day.
 
-My very first experiment taught me the most important lesson in enterprise AI. This post explains it two ways: simply, for anyone new to AI, and through the lens of a leader building a platform that has to work at scale.
+*This is part of **Lab to Platform**: experiments from my home AI lab, explained simply, then translated into what they mean for leaders building AI at enterprise scale.*
+
+My very first experiment taught me the most important lesson in enterprise AI.
 
 ## The setup
 
@@ -18,10 +20,10 @@ I installed [Ollama](https://ollama.com) on a Mac Studio (M5 Max, 128 GB of memo
     brew services start ollama
     ollama run llama3.2 --verbose
 
-**In plain English:** an AI model like Llama is just a large file of numbers it learned during training, about 2 GB for this small one. On its own, the file does nothing. Ollama is the program that loads it into memory, runs it, and lets you ask it questions. Think of the model as the knowledge and Ollama as the engine that puts it to work.
+<i class="fas fa-flask"></i> **From the lab:** an AI model like Llama is just a large file of numbers it learned during training, about 2 GB for this small one. On its own, the file does nothing. Ollama is the program that loads it into memory, runs it, and lets you ask it questions. Think of the model as the knowledge and Ollama as the engine that puts it to work.
 {: .notice--info}
 
-**If you're building a platform:** every enterprise faces the same three-way choice. **Hosted APIs** (Claude, GPT, Gemini) give the best quality with no hardware, billed per use. **Self-hosted at scale** (on your own GPUs) gives control over data and cost at high volume. **Local** (like this setup) is ideal for learning, prototyping and sensitive experiments. Most mature platforms end up using more than one, routing each request to the right option.
+<i class="fas fa-building"></i> **To the platform:** every enterprise faces the same three-way choice. **Hosted APIs** (Claude, GPT, Gemini) give the best quality with no hardware, billed per use. **Self-hosted at scale** (on your own GPUs) gives control over data and cost at high volume. **Local** (like this setup) is ideal for learning, prototyping and sensitive experiments. Most mature platforms end up using more than one, routing each request to the right option.
 {: .notice--primary}
 
 ## The question that went wrong
@@ -34,10 +36,10 @@ It answered instantly and confidently, with five well-written points describing 
 
 None of it is true. [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse) is a personal AI agent Meta launched in September 2026.
 
-**In plain English:** this is called a **hallucination**: an answer that sounds right but isn't. The model was trained before Meta Muse existed, so it had never heard of it. But AI models don't know what they don't know. They generate the most *plausible-sounding* words. It had seen a real headband called "Muse" and knew Meta makes VR headsets, so it blended the two into a confident, fluent fiction. My question made it worse: "explain why I should use it" assumed the thing existed.
+<i class="fas fa-flask"></i> **From the lab:** this is called a **hallucination**: an answer that sounds right but isn't. The model was trained before Meta Muse existed, so it had never heard of it. But AI models don't know what they don't know. They generate the most *plausible-sounding* words. It had seen a real headband called "Muse" and knew Meta makes VR headsets, so it blended the two into a confident, fluent fiction. My question made it worse: "explain why I should use it" assumed the thing existed.
 {: .notice--info}
 
-**If you're building a platform:** hallucination isn't a bug you can patch out of a model. It's how these models work. In an enterprise, a confident wrong answer about a KPI, a policy or a customer is a business risk, not a curiosity. So the question for a platform leader isn't "which model never hallucinates?" (none do). It's "**how do we design the system so answers come from our data, and the model admits when it doesn't know?**"
+<i class="fas fa-building"></i> **To the platform:** hallucination isn't a bug you can patch out of a model. It's how these models work. In an enterprise, a confident wrong answer about a KPI, a policy or a customer is a business risk, not a curiosity. So the question for a platform leader isn't "which model never hallucinates?" (none do). It's "**how do we design the system so answers come from our data, and the model admits when it doesn't know?**"
 {: .notice--primary}
 
 ## The fix: give it the facts
@@ -54,10 +56,10 @@ Every point was now accurate, and it ended with:
 
 > I don't know based on the facts provided whether Meta Muse supports Android.
 
-**In plain English:** same model, same computer. The only change was **what I gave it to read.** This is called **grounding**: instead of answering from its memory, the model answers from facts you provide, and says so when the facts run out. It's like the difference between asking someone to recall a report from memory versus handing them the report.
+<i class="fas fa-flask"></i> **From the lab:** same model, same computer. The only change was **what I gave it to read.** This is called **grounding**: instead of answering from its memory, the model answers from facts you provide, and says so when the facts run out. It's the difference between asking someone to recall a report from memory and handing them the report.
 {: .notice--info}
 
-**If you're building a platform:** grounding at scale is called **RAG** (retrieval-augmented generation). For each question, the platform finds the relevant documents or data and hands them to the model with the question. Three design decisions matter most: **retrieve only what the user is allowed to see** (permissions apply before the AI ever reads anything), **compute numbers in the database, not the model** (models are unreliable at arithmetic), and **make "I don't know" an acceptable answer** in the product and the prompt.
+<i class="fas fa-building"></i> **To the platform:** grounding at scale is called **RAG** (retrieval-augmented generation). For each question, the platform finds the relevant documents or data and hands them to the model along with the question. Three design decisions matter most: **retrieve only what the user is allowed to see** (permissions apply before the AI ever reads anything), **compute numbers in the database, not the model** (models are unreliable at arithmetic), and **make "I don't know" an acceptable answer** in both the product and the prompt.
 {: .notice--primary}
 
 ## How I measured it
@@ -87,7 +89,7 @@ I scored both answers by hand against Meta's announcement:
 
 I graded two answers by hand. That works for two answers, but not for two thousand. Here are the main ways teams evaluate AI quality, from simplest to most scalable.
 
-**In plain English:** evaluating an AI is like grading exams. You can have an expert read every paper (accurate but slow), check answers against an answer key (fast but rigid), check simple rules like "did they show their work" (cheap and automatic), or train a teaching assistant to grade using your rubric (fast, but you need to check the assistant's grading). Real teams use a mix.
+<i class="fas fa-flask"></i> **From the lab:** evaluating an AI is like grading exams. You can have an expert read every paper (accurate but slow), check answers against an answer key (fast but rigid), check simple rules like "did they show their work" (cheap and automatic), or train a teaching assistant to grade using your rubric (fast, but you need to check the assistant's grading). Real teams use a mix.
 {: .notice--info}
 
 | Method | How it works | Strengths | Weaknesses | Best for |
@@ -104,12 +106,12 @@ I graded two answers by hand. That works for two answers, but not for two thousa
 
 **How my experiment maps to these:** my three checks were a tiny **human review** with a rubric. "Factual accuracy" is what RAG teams call **faithfulness** (is every claim supported by the source?). "Admits unknowns" is an **abstention** check, which could easily be automated as a **rule-based check**. "Coverage" is a simple form of **completeness**.
 
-**If you're building a platform:** don't pick one method; **layer them by cost and speed.** Run cheap **rule-based checks** on every change. Run an **LLM judge over a golden dataset** before every release. Have humans **review a weekly sample** to keep the judge honest. And track **production feedback** to confirm offline scores match what users experience. Most importantly, write the eval *before* you build the feature: a golden dataset is effectively the product specification for an AI system. And never choose a model from public benchmarks alone. Test it on your own questions and your own data.
+<i class="fas fa-building"></i> **To the platform:** don't pick one method; **layer them by cost and speed.** Run cheap **rule-based checks** on every change. Run an **LLM judge over a golden dataset** before every release. Have humans **review a weekly sample** to keep the judge honest. And track **production feedback** to confirm offline scores match what users experience. Most importantly, write the eval *before* you build the feature: a golden dataset is effectively the product specification for an AI system. And never choose a model from public benchmarks alone. Test it on your own questions and your own data.
 {: .notice--primary}
 
 ### Performance: where did the time go?
 
-**In plain English:** an AI model handles every question in two phases. First it **reads** your whole question at once, which is fast. Then it **writes** its answer **one word-piece at a time**, because each piece depends on the ones before it, which is slow. Those word-pieces are called **tokens**; in English, a token is about three-quarters of a word. Almost every speed metric comes from these two phases.
+<i class="fas fa-flask"></i> **From the lab:** an AI model handles every question in two phases. First it **reads** your whole question at once, which is fast. Then it **writes** its answer **one word-piece at a time**, because each piece depends on the ones before it, which is slow. Those word-pieces are called **tokens**; in English, a token is about three-quarters of a word. Almost every speed metric comes from these two phases.
 {: .notice--info}
 
 | Metric | What it means | Hallucinated | Grounded |
@@ -127,10 +129,10 @@ I graded two answers by hand. That works for two answers, but not for two thousa
 Three things stood out:
 
 1. **The length of the answer drives the wait.** The first answer spent about 95% of its time writing. The grounded one was 4× faster mostly because it was short.
-2. **Reuse is automatic and powerful.** In the first session, 404 of 434 input tokens were reused from earlier in the conversation (a technique called **prompt caching**). Only 30 had to be read fresh.
+2. **Reuse is automatic and powerful.** In the first session, 404 of 434 input tokens were reused from earlier in the conversation, a technique called **prompt caching**. Only 30 had to be read fresh.
 3. **Small samples mislead.** The reading speed looked slow only because so few new tokens were read that fixed overhead dominated. With long inputs, reading runs in the thousands of tokens per second.
 
-**If you're building a platform:** these become your service-level metrics. **Time to first token** is what users feel; **streaming** the answer as it's written makes even long answers feel fast. **Answer length** is your biggest lever on both speed and cost, so design prompts and UIs for concise answers. **Cache hit rate** belongs on your operations dashboard: put instructions and reference material that every request shares at the *start* of the prompt so they can be reused, and alert when the hit rate drops.
+<i class="fas fa-building"></i> **To the platform:** these become your service-level metrics. **Time to first token** is what users feel; **streaming** the answer as it's written makes even long answers feel fast. **Answer length** is your biggest lever on both speed and cost, so design prompts and interfaces for concise answers. **Cache hit rate** belongs on your operations dashboard: put the instructions and reference material that every request shares at the *start* of the prompt so they can be reused, and alert when the hit rate drops.
 {: .notice--primary}
 
 ### What I didn't measure (yet), and why
@@ -144,12 +146,12 @@ A good evaluation is as clear about its limits as its results:
 | **Memory footprint** | How much memory a model needs, which decides what fits | This model is tiny; it matters for large models |
 | **Quantization impact** | How compressing a model changes speed, memory and quality | My next experiment |
 | **Cost per request** | Dollars per answer | Local models have no per-use bill; I'll compare with hosted APIs |
-| **Automated quality scoring** | Accuracy scored by rubric or by a second AI model, across many questions | One question is easy to grade by hand |
+| **Automated quality scoring** | LLM-as-a-judge and rule-based checks across a golden dataset (see the methods above) | One question is easy to grade by hand; automation pays off at dozens of questions |
 | **Consistency** | Whether the same question gets the same answer every time | Needs repeated runs; coming soon |
 | **Safety and robustness** | Resistance to misleading or malicious prompts | A topic of its own, for when I build agents |
 | **Reliability** | Error rates, timeouts, availability | Matters in production, not a lab |
 
-**If you're building a platform:** in production, your **eval suite** (a fixed set of questions with known answers, scored automatically) becomes as important as your test suite. Every change to a prompt, model or data source should run against it before it ships. Pair it with **p95 latency** and **cost per request** on one dashboard, because quality, speed and cost always trade off against each other.
+<i class="fas fa-building"></i> **To the platform:** in production, your **eval suite** becomes as important as your test suite. Every change to a prompt, model or data source should run against it before it ships. Put **quality scores, p95 latency and cost per request** on one dashboard, because quality, speed and cost always trade off against each other.
 {: .notice--primary}
 
 ## What I'd tell any leader deploying AI on company data
@@ -158,8 +160,8 @@ A good evaluation is as clear about its limits as its results:
 2. **Make "I don't know" a feature.** A model that admits gaps is more trustworthy than one that always answers.
 3. **Let the database do the math.** Compute numbers in SQL; let the AI explain them.
 4. **Design for short answers.** They're faster, cheaper, and more likely to be read.
-5. **Measure quality and performance from day one,** and be explicit about what your numbers can't tell you yet.
+5. **Write your evals first, and layer them.** Rules on every change, an AI judge before every release, humans on a sample, and real-user feedback in production.
 
 ## What's next
 
-Next I'll test **consistency**: what happens when you ask the same question repeatedly at different "temperature" settings. Then **prompt caching** on long documents, with real numbers each time.
+Next in **Lab to Platform**: I'll test **consistency**, what happens when you ask the same question repeatedly at different "temperature" settings, and then **prompt caching** on long documents. Real numbers each time.
