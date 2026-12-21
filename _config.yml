@@ -9,15 +9,16 @@ repository: "SanthoshKJagadish/SanthoshKJagadish.github.io"
 author:
   name: "Santhosh Kumar Jagadish"
   bio: "Data and AI platform leader. Working with AI models since 2008: MATLAB → R and SAS → Python and PySpark → GenAI."
+  # avatar: "/assets/images/profile.jpg"
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/SanthoshKJagadish"
 
 plugins:
+  - jekyll-include-cache
   - jekyll-feed
   - jekyll-sitemap
-  - jekyll-paginate
 
 include:
   - _pages
