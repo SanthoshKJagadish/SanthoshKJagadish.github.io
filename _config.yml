@@ -1,5 +1,5 @@
 remote_theme: "mmistakes/minimal-mistakes"
-minimal_mistakes_skin: "air"
+minimal_mistakes_skin: "default"
 
 title: "Santhosh Kumar Jagadish"
 description: "Data and AI platform leader. Notes from building hands-on with LLMs, agents and RAG."
@@ -15,13 +15,9 @@ author:
       url: "https://github.com/SanthoshKJagadish"
 
 plugins:
-  - jekyll-include-cache
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-paginate
-
-paginate: 5
-paginate_path: /page:num/
 
 include:
   - _pages
