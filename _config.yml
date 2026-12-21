@@ -1,0 +1,42 @@
+remote_theme: "mmistakes/minimal-mistakes"
+minimal_mistakes_skin: "air"
+
+title: "Santhosh Kumar Jagadish"
+description: "Data and AI platform leader. Notes from building hands-on with LLMs, agents and RAG."
+url: "https://santhoshkjagadish.github.io"
+repository: "SanthoshKJagadish/SanthoshKJagadish.github.io"
+
+author:
+  name: "Santhosh Kumar Jagadish"
+   bio: "Data and AI platform leader. Working with AI models since 2008: MATLAB → R and SAS → Python and PySpark → GenAI."
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/SanthoshKJagadish"
+
+plugins:
+  - jekyll-include-cache
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-paginate
+
+paginate: 5
+paginate_path: /page:num/
+
+include:
+  - _pages
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
