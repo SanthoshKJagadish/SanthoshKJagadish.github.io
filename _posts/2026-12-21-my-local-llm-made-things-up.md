@@ -2,11 +2,12 @@
 title: "I ran an AI model on my own computer, and watched it make things up"
 date: 2026-12-21
 categories: [GenAI, Local LLMs]
-tags: [ollama, hallucination, grounding, latency, evaluation]
+tags: [local models, hallucination, grounding, latency, evaluation, enterprise AI]
 excerpt: "A small AI model confidently invented a product. Then the same model got it right, 4× faster. Here's what changed, explained simply, and what it means for anyone building AI into an enterprise platform."
+project: local-llm-lab
 ---
 
-I lead teams that build data and AI platforms used by tens of thousands of people. This month I set up a home AI lab to go hands-on with the technology my teams work with every day.
+I lead the enterprise data and GenAI platform at Schneider Electric. This month I set up a home AI lab to go hands-on with the technology my teams work with every day.
 
 *This is part of **Lab to Platform**: experiments from my home AI lab, explained simply, then translated into what they mean for leaders building AI at enterprise scale.*
 
@@ -34,7 +35,124 @@ I asked something current:
 
 It answered instantly and confidently, with five well-written points describing Meta Muse as an **"AI-driven brain-sensing headband"** with neurofeedback training and VR integration.
 
-None of it is true. [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse) is a personal AI agent Meta launched in September 2026.
+None of it is true. [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) is a personal AI agent Meta launched in September 2026.
+
+The clue is in what I asked just before. My first question was simply "what is Muse", and the model described the real Muse, a meditation headband, correctly. Only when I added "Meta" did it stitch that headband together with what it knew about Meta's VR products.
+
+<details class="transcript" markdown="1">
+<summary>Show the full conversation: "what is Muse"</summary>
+
+**Prompt**
+
+```text
+Can you tell me what is muse in 5 points explaining why I should use it?
+```
+
+**Model's reply (Llama 3.2, unedited)**
+
+```text
+Here are 5 key points about Muse, explaining why you should consider using it:
+
+**1. Powerful Brain-Computer Interface**: Muse is a non-invasive, wearable brain-sensing headband that uses 
+electroencephalography (EEG) to detect brain activity. This technology allows for real-time brain-computer 
+interface (BCI) feedback, providing a unique opportunity to explore the mind.
+
+**2. Improved Cognitive Function**: By providing personalized brain activity feedback, Muse can help improve 
+cognitive function, including focus, attention, and mental clarity. Regular use can lead to enhanced mental 
+performance, making it an excellent tool for students, professionals, and anyone looking to boost their mental 
+acuity.
+
+**3. Stress Relief and Relaxation**: Muse's brain-sensing technology can detect signs of stress and anxiety, 
+allowing you to take proactive steps to relax and calm your mind. The app offers guided meditation and breathing 
+exercises, helping you unwind and find inner peace.
+
+**4. Neurofeedback Training**: Muse offers a range of neurofeedback training programs, which can help you develop 
+greater self-awareness, self-regulation, and emotional control. By learning to recognize and manage brain 
+activity, you can improve your mental well-being and achieve a better work-life balance.
+
+**5. Accessibility and Convenience**: Muse is a portable, easy-to-use device that can be taken anywhere. The 
+accompanying app provides a user-friendly interface, making it simple to track progress, set goals, and access a 
+wealth of educational content. With Muse, you can stay focused, relaxed, and mentally sharp, no matter where your 
+day takes you.
+
+Overall, Muse offers a unique combination of brain-sensing technology, cognitive enhancement, and stress relief, 
+making it an excellent tool for anyone looking to optimize their mental performance and overall well-being.
+```
+
+**Ollama stats**
+
+```text
+total duration:       2.2992805s
+load duration:        1.548041ms
+prompt eval count:    44 token(s)
+prompt eval duration: 257.579ms
+prompt eval rate:     170.82 tokens/s
+eval count:           361 token(s)
+eval duration:        2.037027s
+eval rate:            177.22 tokens/s
+```
+
+</details>
+
+<details class="transcript" markdown="1">
+<summary>Show the full conversation: "what is Meta Muse"</summary>
+
+**Prompt**
+
+```text
+Can you tell me what is meta muse in 5 points explaining why I should use it?
+```
+
+**Model's reply (Llama 3.2, unedited)**
+
+```text
+Here are 5 key points about Meta MUSE, explaining why you should consider using it:
+
+**1. AI-Driven Brain-Sensing Technology**: Meta MUSE is an advanced brain-sensing headband that uses artificial 
+intelligence (AI) to analyze and provide personalized feedback on brain activity. This AI-driven technology allows 
+for more accurate and detailed insights into brain function, enabling users to make data-driven decisions about 
+their mental well-being.
+
+**2. Enhanced Cognitive Insights**: Meta MUSE provides more comprehensive cognitive insights than traditional 
+EEG-based devices, offering a more nuanced understanding of brain activity. This allows users to identify specific 
+cognitive strengths and weaknesses, and track progress over time, enabling more targeted self-improvement 
+strategies.
+
+**3. Advanced Neurofeedback Training**: Meta MUSE's AI-driven neurofeedback training programs offer more 
+sophisticated and personalized coaching, helping users to develop greater self-awareness, self-regulation, and 
+emotional control. This advanced training can lead to improved mental performance, reduced stress, and enhanced 
+overall well-being.
+
+**4. Integration with Virtual and Augmented Reality**: Meta MUSE is designed to seamlessly integrate with virtual 
+and augmented reality (VR/AR) experiences, allowing users to immerse themselves in cognitive training, relaxation, 
+and social interactions. This fusion of physical and digital environments can lead to more engaging, effective, 
+and immersive mental training experiences.
+
+**5. Continuous Learning and Personalization**: Meta MUSE's AI engine continuously learns and adapts to individual 
+user behavior, providing a highly personalized experience that evolves over time. This means that users can expect 
+to see improvements in their cognitive function, stress levels, and overall mental well-being, as the device 
+adjusts its training programs and insights to meet their unique needs.
+
+Overall, Meta MUSE offers a cutting-edge brain-sensing technology, advanced cognitive insights, and innovative 
+neurofeedback training, making it an excellent tool for anyone looking to optimize their mental performance, 
+well-being, and overall quality of life.
+```
+
+**Ollama stats**
+
+```text
+total duration:       2.426295583s
+load duration:        1.362583ms
+prompt eval count:    434 token(s)
+prompt eval cached:   404 token(s)
+prompt eval duration: 121.729ms
+prompt eval rate:     246.45 tokens/s
+eval count:           392 token(s)
+eval duration:        2.299093s
+eval rate:            170.50 tokens/s
+```
+
+</details>
 
 <i class="fas fa-flask"></i> **From the lab:** this is called a **hallucination**: an answer that sounds right but isn't. The model was trained before Meta Muse existed, so it had never heard of it. But AI models don't know what they don't know. They generate the most *plausible-sounding* words. It had seen a real headband called "Muse" and knew Meta makes VR headsets, so it blended the two into a confident, fluent fiction. My question made it worse: "explain why I should use it" assumed the thing existed.
 {: .notice--info}
@@ -52,9 +170,35 @@ I started a fresh session and gave the *same model* the facts, with one instruct
 >
 > Question: What is Meta Muse, in 3 points? Does it support Android?
 
-Every point was now accurate, and it ended with:
+Here is its full, unedited reply:
 
-> I don't know based on the facts provided whether Meta Muse supports Android.
+```text
+Based on the facts provided, here are 3 points about Meta Muse:
+
+1. Meta Muse is a personal AI agent launched by Meta.
+2. It is powered by the Muse Spark model.
+3. Each user gets a private cloud virtual machine.
+
+I don't know based on the facts provided whether Meta Muse supports Android.
+```
+
+Every point was accurate, and when the facts ran out it said so.
+
+<details class="transcript" markdown="1">
+<summary>Show the Ollama stats for this run</summary>
+
+```text
+total duration:       581.656583ms
+load duration:        1.284917ms
+prompt eval count:    120 token(s)
+prompt eval duration: 204.737ms
+prompt eval rate:     586.12 tokens/s
+eval count:           66 token(s)
+eval duration:        373.802ms
+eval rate:            176.56 tokens/s
+```
+
+</details>
 
 <i class="fas fa-flask"></i> **From the lab:** same model, same computer. The only change was **what I gave it to read.** This is called **grounding**: instead of answering from its memory, the model answers from facts you provide, and says so when the facts run out. It's the difference between asking someone to recall a report from memory and handing them the report.
 {: .notice--info}
@@ -77,13 +221,22 @@ For a first experiment I measured quality and performance.
 
 ### Quality: was it right?
 
-I scored both answers by hand against Meta's announcement:
+I scored both answers by hand against the source of truth: the facts from Meta's official announcement, the same facts I gave the model in the grounded test.
 
 | Check | Hallucinated answer | Grounded answer |
 |---|---|---|
 | **Factual accuracy:** points supported by the source | 0 of 5 | 3 of 3 |
 | **Admits unknowns:** says "I don't know" when it should | No | Yes (Android) |
 | **Coverage:** provided facts that made it into the answer | n/a | 3 of 4 |
+
+Two details in these results matter more than the scores.
+
+**The fact it dropped was the safety control.** I gave the model four facts and asked for three points. It kept the launch, the model and the private VM, and quietly left out the Sentinel agent that must approve actions. Every sentence was true, yet the summary lost the one detail a risk reviewer would care about most.
+
+**"I don't know" was the right answer, but not the true one.** Muse *does* support Android: Meta launched it on iOS, Android and the web. That fact simply wasn't in what I gave the model. Grounding made it honest, but it can only be as complete as the facts you supply.
+
+<i class="fas fa-building"></i> **To the platform:** both lessons point at the same place. Accuracy is not enough; an enterprise summary that drops the exception, the guardrail or the risk is a failure even when every line is correct, so evaluations should check what was left out, not just what was said. And when an answer is incomplete, the cause is often retrieval rather than the model: if the right document never reaches it, the model cannot use it. That is why RAG teams measure retrieval quality separately from answer quality.
+{: .notice--primary}
 
 ### How do you evaluate AI answers? The main methods
 
@@ -151,7 +304,7 @@ A good evaluation is as clear about its limits as its results:
 | **Safety and robustness** | Resistance to misleading or malicious prompts | A topic of its own, for when I build agents |
 | **Reliability** | Error rates, timeouts, availability | Matters in production, not a lab |
 
-<i class="fas fa-building"></i> **To the platform:** in production, your **eval suite** becomes as important as your test suite. Every change to a prompt, model or data source should run against it before it ships. Put **quality scores, p95 latency and cost per request** on one dashboard, because quality, speed and cost always trade off against each other.
+<i class="fas fa-building"></i> **To the platform:** build an **eval suite**: a fixed set of real test questions, what a good answer looks like for each, and the checks that grade the AI's answers. Treat it like a software test suite: every change to a prompt, model or data source runs against it, and nothing ships if the scores drop. Then put quality scores, **p95 latency** (the response time 95% of requests beat) and **cost per request** on one dashboard, because improving one usually costs you another.
 {: .notice--primary}
 
 ## What I'd tell any leader deploying AI on company data
@@ -160,7 +313,11 @@ A good evaluation is as clear about its limits as its results:
 2. **Make "I don't know" a feature.** A model that admits gaps is more trustworthy than one that always answers.
 3. **Let the database do the math.** Compute numbers in SQL; let the AI explain them.
 4. **Design for short answers.** They're faster, cheaper, and more likely to be read.
-5. **Write your evals first, and layer them.** Rules on every change, an AI judge before every release, humans on a sample, and real-user feedback in production.
+5. **Test AI answers the way you test data.** Agree what a good answer looks like before you build. Then, as you would for a KPI, check it with four questions at four speeds:
+    - *Does it pass the rules?* Automated tests, on every change.
+    - *Does an AI judge approve?* Before every release.
+    - *Do experts agree?* On a sample of answers.
+    - *Are real users satisfied?* Always, in production.
 
 ## What's next
 

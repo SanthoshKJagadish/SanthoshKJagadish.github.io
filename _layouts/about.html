@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<div class="col wide split">
+  <aside class="side about-side">
+    <div class="about-head">
+      <div class="avatar" aria-hidden="true">SJ</div>
+      <div><p class="kicker">About</p><h1>Hi, I'm Santhosh.</h1></div>
+    </div>
+    {% for para in page.intro %}<p class="lede">{{ para }}</p>{% endfor %}
+    <blockquote class="pull">{{ page.quote }}</blockquote>
+    <nav class="index" aria-label="On this page">
+      {% for s in page.sections %}<a href="#{{ s.id }}"><span>{{ forloop.index | prepend: '0' }}</span>{{ s.title }}<small>{{ s.note }}</small></a>{% endfor %}
+    </nav>
+  </aside>
+  <div class="main about-main">
+    {{ content }}
+  </div>
+</div>

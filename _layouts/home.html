@@ -1,0 +1,97 @@
+---
+layout: default
+---
+<div class="col wide split">
+  <aside class="side">
+    <h1>Santhosh Kumar Jagadish</h1>
+    <p class="role">Enterprise data &amp; AI · from strategy to production</p>
+    <p>I build enterprise-scale data and AI platforms that power critical business decisions. My focus is on making AI agents effective at the executive level by grounding them in trusted, governed data—ensuring every insight is traceable, verifiable, and actionable.</p>
+    <p>Deeply technical and accountable end to end, I define technology strategy and drive its execution. From establishing the vision, shaping roadmaps, and securing investment to architecting complex, scalable systems and leading their delivery, I build technology that delivers measurable and lasting business value.</p>
+    <nav class="index" aria-label="On this page">
+      <a href="#experience"><span>01</span>Experience<small>Platforms I've built and led</small></a>
+      <a href="#education"><span>02</span>Education<small>Fourier first, then gradient descent</small></a>
+      <a href="#research"><span>03</span>Research<small>What I've published</small></a>
+      <a href="#blog"><span>04</span>Blog<small>Experiments and the projects behind them</small></a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <section class="block" id="experience">
+      <p class="kicker">01 · Experience</p>
+      <h2>Work history</h2>
+      <ol class="tl">
+        <li class="co now">
+          <h3>Schneider Electric</h3>
+          <div class="job">
+            <p class="when">Dec 2022 – Present</p>
+            <h4>Head of Technical Product Management · Enterprise Data &amp; GenAI Platform</h4>
+            <p>I lead Schneider Electric's enterprise data and GenAI platform, setting its architecture, vendor strategy and roadmap, and guiding a global organization through delivery: engineering managers and their teams of data engineers, full-stack developers, data scientists, QA and DevOps engineers, working alongside architects and program and product managers. Together we unified 800+ KPIs across 100+ markets into one governed foundation that leadership relies on as its certified source of truth. On that foundation, we built governed GenAI and agentic AI from the ground up on a unified enterprise knowledge graph, so executives get answers grounded in certified data, with access controls built in. My team brings it all to leaders through a web platform it designs and builds end to end, from UX design to an Angular front end and Node.js services, so data and AI come together in one product.</p>
+            <p class="stack">knowledge graph · LLMs · RAG · agents · LangChain/LangGraph (agent orchestration, tool hand-offs) · LangSmith (tracing, monitoring, LLM-as-judge evals) · multi-cloud · Amazon EKS · GitHub Actions · Redshift · S3 · Iceberg · dbt · Airflow · UX design · Angular · Node.js</p>
+          </div>
+          <div class="job">
+            <p class="when">Dec 2019 – Dec 2022</p>
+            <h4>Head of Data Science &amp; Engineering · ML Platform &amp; Architecture</h4>
+            <p>I architected Schneider Electric's first enterprise ML platform on serverless AWS and set the MLOps standards the group uses to deploy, monitor and manage models. With my team of data scientists and engineers, we took anomaly detection, recommender, deduplication and trade-classification (HS code) models from experiment to production, using A/B testing to prove each model's value before it scaled.</p>
+            <p class="stack">AWS Lambda · Step Functions · SageMaker · RNN · LSTM · CNN · A/B testing · Git · MLOps · Python · Spark · PyTorch</p>
+          </div>
+        </li>
+        <li class="co">
+          <h3>Credit Suisse USA</h3>
+          <div class="job">
+            <p class="when">Oct 2016 – Nov 2019</p>
+            <h4>Senior Manager &amp; Data Scientist · Analytics Architecture &amp; Delivery</h4>
+            <p>I led a global tax and regulatory analytics team, guiding engineers and data scientists across the US, UK, Switzerland, Poland, India and Singapore. Together we architected and delivered ML-powered analytics for VAT, BEAT and intercompany transfers, built to meet the requirements of regulators including HMRC and the US Fed, where every result had to be explainable and auditable.</p>
+            <p class="stack">Python · R · SQL · machine learning · statistical modeling · A/B testing (model selection)</p>
+          </div>
+        </li>
+        <li class="co">
+          <h3>NeoLight</h3>
+          <div class="job">
+            <p class="when">Aug 2016 – Oct 2016</p>
+            <h4>Data Analyst</h4>
+          </div>
+        </li>
+        <li class="co">
+          <h3>Tata Consultancy Services</h3>
+          <div class="job">
+            <p class="when">Nov 2011 – Aug 2013</p>
+            <h4>Systems Engineer</h4>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" id="education">
+      <p class="kicker">02 · Education</p>
+      <h2>Degrees</h2>
+      <ul class="rows">
+        <li><span class="yr">2016</span><span>M.S. Operations Research<small>North Carolina State University · Applied Mathematics, Nonlinear Optimization, Statistical Modeling</small></span></li>
+        <li><span class="yr">2011</span><span>B.E. Electronics &amp; Communication Engineering<small>Anna University · First Class</small></span></li>
+      </ul>
+    </section>
+
+    <section class="block" id="research">
+      <p class="kicker">03 · Research</p>
+      <h2>Published</h2>
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2602.17102">Operationalization of Machine Learning with Serverless Architecture: An Industrial Implementation for Harmonized System Code Prediction</a></h3>
+        <p>IEEE ICAD 2026, Boston · <span class="mono">arXiv:2602.17102</span></p>
+      </div>
+    </section>
+
+    <section class="block" id="blog">
+      <p class="kicker">04 · Blog</p>
+      <h2>Lab to Platform</h2>
+      <p class="note">Most AI ideas look great on a slide. These posts put them to the test: I build each one, measure how it really behaves, and turn what I learn into decisions for platforms at enterprise scale.</p>
+      <ul class="rows">
+            {% for post in site.posts limit:4 %}
+            <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.project %}<small class="proj-tag">Project: {% if post.project_url %}<a href="{{ post.project_url }}">{{ post.project }}</a>{% else %}{{ post.project }}{% endif %}</small>{% endif %}</span></li>
+            {% else %}
+            <li><span class="yr">Soon</span><span>The first post is on its way.</span></li>
+            {% endfor %}
+      </ul>
+      {% assign n = site.posts | size %}{% if n > 1 %}<a class="more" href="{{ '/blog/' | relative_url }}">All {{ n }} posts →</a>{% endif %}
+    </section>
+
+  </div>
+</div>
