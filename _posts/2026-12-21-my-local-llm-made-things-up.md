@@ -5,6 +5,7 @@ categories: [GenAI, Local LLMs]
 tags: [local models, hallucination, grounding, latency, evaluation, enterprise AI]
 excerpt: "A small AI model confidently invented a product. Then the same model got it right, 4× faster. Here's what changed, explained simply, and what it means for anyone building AI into an enterprise platform."
 project: local-llm-lab
+project_url: https://github.com/SanthoshKJagadish/local-llm-lab
 ---
 
 I lead the enterprise data and GenAI platform at Schneider Electric. This month I set up a home AI lab to go hands-on with the technology my teams work with every day.
@@ -20,6 +21,8 @@ I installed [Ollama](https://ollama.com) on a Mac Studio (M5 Max, 128 GB of memo
     brew install ollama
     brew services start ollama
     ollama run llama3.2 --verbose
+
+Want to run it yourself? The full experiment, with comments that walk through each step, is in my [local-llm-lab repo](https://github.com/SanthoshKJagadish/local-llm-lab/tree/main/experiments/01-hallucination-vs-grounding).
 
 <i class="fas fa-flask"></i> **From the lab:** an AI model like Llama is just a large file of numbers it learned during training, about 2 GB for this small one. On its own, the file does nothing. Ollama is the program that loads it into memory, runs it, and lets you ask it questions. Think of the model as the knowledge and Ollama as the engine that puts it to work.
 {: .notice--info}
