@@ -1,0 +1,98 @@
+{%- comment -%}
+  Two-pane blog reader. Left: search, project filters and every post.
+  Right: the selected post with a stats strip on top.
+  Use: {% include reader.html post=page body=content %}
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign projects = site.posts | map: "project" | compact | uniq -%}
+{%- assign all_words = 0 -%}{%- for p in site.posts -%}{%- assign w = p.content | number_of_words -%}{%- assign all_words = all_words | plus: w -%}{%- endfor -%}
+{%- assign words = include.body | number_of_words -%}
+{%- assign tagstr = "|" -%}{%- for p in site.posts -%}{%- for t in p.tags -%}{%- assign tl = t | downcase -%}{%- assign tagstr = tagstr | append: tl | append: "|" -%}{%- endfor -%}{%- endfor -%}
+{%- assign proj_posts = site.posts | where: "project", post.project | reverse -%}
+{%- assign part = 0 -%}{%- for p in proj_posts -%}{%- if p.url == post.url -%}{%- assign part = forloop.index -%}{%- endif -%}{%- endfor -%}
+<div class="col wide reader">
+  <aside class="rside" aria-label="All posts">
+    <p class="kicker">Lab to Platform</p>
+    {%- assign n = site.posts | size -%}
+    <p class="rstats"><b>{{ n }}</b> post{% if n != 1 %}s{% endif %} · <b>{{ projects | size }}</b> project{% if projects.size != 1 %}s{% endif %} · <b>{{ all_words | divided_by: 200 }}</b> min of reading</p>
+    <div class="rsearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search posts…" aria-label="Search posts" autocomplete="off">
+    </div>
+    {%- if projects.size > 1 %}
+    <div class="filters" role="group" aria-label="Filter by project">
+      <button type="button" data-p="" aria-pressed="true">All</button>
+      {%- for p in projects %}<button type="button" data-p="{{ p }}" aria-pressed="false">{{ p }}</button>{% endfor %}
+    </div>
+    {%- endif %}
+    <div class="rtags" role="group" aria-label="Filter by topic">
+      {%- for g in site.data.tags %}
+      {%- assign grp = g[1] -%}{%- assign members = "|" -%}
+      {%- for t in grp.tags -%}{%- assign tl = t | downcase -%}{%- assign members = members | append: tl | append: "|" -%}{%- endfor -%}
+      {%- assign count = 0 -%}
+      {%- for p in site.posts -%}{%- assign hit = false -%}{%- for t in p.tags -%}{%- assign needle = t | downcase | prepend: "|" | append: "|" -%}{%- if members contains needle -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}{%- if hit -%}{%- assign count = count | plus: 1 -%}{%- endif -%}{%- endfor %}
+      <button type="button" class="tag" data-group="{{ g[0] }}" data-members="{{ members }}" aria-pressed="false"{% if count == 0 %} disabled title="No posts yet"{% endif %}>{{ grp.label }} <span class="n">{{ count }}</span></button>
+      {%- endfor %}
+    </div>
+    <ol class="rlist">
+      {%- for p in site.posts %}
+      {%- assign pw = p.content | number_of_words %}
+      <li data-project="{{ p.project }}" data-tags="|{{ p.tags | join: '|' | downcase }}|" data-text="{{ p.title | append: ' ' | append: p.project | append: ' ' | append: p.tags | join: ' ' | append: ' ' | append: p.excerpt | strip_html | strip_newlines | downcase | escape }}">
+        <a href="{{ p.url | relative_url }}"{% if p.url == post.url %} aria-current="page"{% endif %}>
+          <span class="rt">{{ p.title }}</span>
+          <small>{{ p.date | date: "%b %-d, %Y" }} · {{ pw | divided_by: 200 | plus: 1 }} min{% if p.project %} · {{ p.project }}{% endif %}</small>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="rnone" hidden>No posts match.</p>
+  </aside>
+
+  <article class="rmain">
+    <header class="art-head">
+      <p class="series">Lab to Platform{% if post.project %} · {{ post.project }}{% endif %}</p>
+      <h1>{{ post.title }}</h1>
+    </header>
+    <dl class="pstats">
+      <div><dt>Published</dt><dd><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></dd></div>
+      <div><dt>Reading time</dt><dd>{{ words | divided_by: 200 | plus: 1 }} min · {{ words }} words</dd></div>
+      <div><dt>Project</dt><dd>{% if post.project %}{% if post.project_url %}<a href="{{ post.project_url }}">{{ post.project }}</a>{% else %}{{ post.project }}{% endif %}{% if proj_posts.size > 1 %} · part {{ part }} of {{ proj_posts | size }}{% endif %}{% else %}–{% endif %}</dd></div>
+      <div><dt>Topics</dt><dd class="tags">{% if post.tags.size > 0 %}{% for t in post.tags %}<button type="button" class="tag" data-tag="{{ t }}" title="Show posts tagged {{ t }}">{{ t }}</button>{% endfor %}{% else %}–{% endif %}</dd></div>
+    </dl>
+    <div class="prose">
+      {{ include.body }}
+    </div>
+    <nav class="pnav" aria-label="More posts">
+      {%- if post.previous %}<a class="prev" href="{{ post.previous.url | relative_url }}"><small>← Older</small>{{ post.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if post.next %}<a class="next" href="{{ post.next.url | relative_url }}"><small>Newer →</small>{{ post.next.title }}</a>{% endif %}
+    </nav>
+  </article>
+</div>
+<script>
+(function(){
+  var side=document.querySelector('.rside');if(!side)return;
+  var q=side.querySelector('input'),bs=[].slice.call(side.querySelectorAll('.filters button')),li=[].slice.call(side.querySelectorAll('.rlist li')),none=side.querySelector('.rnone'),proj='';
+  function upd(){
+    var words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;
+    li.forEach(function(l){var t=l.getAttribute('data-text');var ok=(!proj||l.getAttribute('data-project')===proj)&&(!members||(l.getAttribute('data-tags')||'|').split('|').some(function(t){return t&&members.indexOf('|'+t+'|')>-1}))&&words.every(function(w){return t.indexOf(w)>-1});l.hidden=!ok;if(ok)n++});
+    none.hidden=n>0;
+  }
+  q.addEventListener('input',upd);
+  var chips=[].slice.call(side.querySelectorAll('.rtags .tag')),members='';
+  function setGroup(c){
+    var on=c&&c.getAttribute('aria-pressed')!=='true';
+    chips.forEach(function(x){x.setAttribute('aria-pressed',on&&x===c?'true':'false')});
+    members=on?c.getAttribute('data-members'):'';
+    upd();
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){setGroup(c)})});
+  // A topic inside a post selects the group it belongs to
+  [].slice.call(document.querySelectorAll('.pstats .tag')).forEach(function(b){b.addEventListener('click',function(){
+    var t='|'+b.getAttribute('data-tag').toLowerCase()+'|';
+    for(var i=0;i<chips.length;i++){if(chips[i].getAttribute('data-members').indexOf(t)>-1){if(chips[i].getAttribute('aria-pressed')!=='true')setGroup(chips[i]);break}}
+  })});
+  bs.forEach(function(b){b.addEventListener('click',function(){proj=b.getAttribute('data-p');bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});upd()})});
+  var list=side.querySelector('.rlist'),cur=side.querySelector('[aria-current=page]');
+  if(cur&&list&&list.scrollHeight>list.clientHeight){var li0=cur.parentNode;if(li0.offsetTop+li0.offsetHeight>list.clientHeight)list.scrollTop=li0.offsetTop-list.clientHeight/3}
+})();
+</script>

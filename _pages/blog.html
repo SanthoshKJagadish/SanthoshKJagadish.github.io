@@ -1,0 +1,12 @@
+---
+title: "Blog"
+permalink: /blog/
+layout: default
+reader: true
+---
+{% assign latest = site.posts.first %}
+{% if latest %}
+{% include reader.html post=latest body=latest.content %}
+{% else %}
+<div class="col"><header class="art-head"><h1>Blog</h1></header><p>The first post is on its way.</p></div>
+{% endif %}

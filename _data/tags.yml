@@ -1,0 +1,27 @@
+# Tag list for Lab to Platform posts.
+# Pick 3-6 tags per post from this list, spelled exactly as written,
+# so the same idea always has the same tag. Add a new tag here first if you need one.
+
+llm-fundamentals:
+  label: "LLM fundamentals"
+  tags: [tokens, inference, context window, sampling, prompting]
+
+quality-and-trust:
+  label: "Quality and trust"
+  tags: [hallucination, grounding, evaluation, guardrails, governance]
+
+performance-and-cost:
+  label: "Performance and cost"
+  tags: [latency, throughput, caching, cost, scaling]
+
+architecture:
+  label: "Architecture"
+  tags: [RAG, agents, MCP, knowledge graph, LLM gateway]
+
+platform-and-operations:
+  label: "Platform and operations"
+  tags: [local models, MLOps, observability, security, data platform]
+
+leadership-lens:
+  label: "Leadership lens"
+  tags: [platform strategy, build vs buy, adoption, enterprise AI]
