@@ -24,7 +24,7 @@ I installed [Ollama](https://ollama.com) on a Mac Studio (M5 Max, 128 GB of memo
 <i class="fas fa-flask"></i> **From the lab:** an AI model like Llama is just a large file of numbers it learned during training, about 2 GB for this small one. On its own, the file does nothing. Ollama is the program that loads it into memory, runs it, and lets you ask it questions. Think of the model as the knowledge and Ollama as the engine that puts it to work.
 {: .notice--info}
 
-<i class="fas fa-building"></i> **To the platform:** every enterprise faces the same three-way choice. **Hosted APIs** (Claude, GPT, Gemini) give the best quality with no hardware, billed per use. **Self-hosted at scale** (on your own GPUs) gives control over data and cost at high volume. **Local** (like this setup) is ideal for learning, prototyping and sensitive experiments. Most mature platforms end up using more than one, routing each request to the right option.
+<i class="fas fa-building"></i> **To the platform:** every enterprise faces the same three-way choice. **Hosted APIs** (you send each request over the internet to a provider's model, such as Claude, GPT or Gemini) give the best quality with no hardware, billed per use. **Self-hosted at scale** (on your own GPUs) gives control over data and cost at high volume. **Local** (like this setup) is ideal for learning, prototyping and sensitive experiments. Most mature platforms end up using more than one, routing each request to the right option.
 {: .notice--primary}
 
 ## The question that went wrong
@@ -249,13 +249,13 @@ I graded two answers by hand. That works for two answers, but not for two thousa
 |---|---|---|---|---|
 | **Human review** | People read answers and score them against a rubric | Most accurate; catches nuance | Slow, expensive; graders disagree | Setting the quality bar; spot-checking samples |
 | **Reference matching** | Compare the answer to a known correct answer (exact match, or word-overlap scores like ROUGE) | Fast, cheap, repeatable | Penalizes correct answers worded differently | Short factual answers, data extraction |
-| **Rule-based checks** | Code checks for specific things: valid JSON, required fields present, numbers match the database, "I don't know" when expected | Instant, deterministic, free | Only catches what you thought to check | Format, safety rules, numeric accuracy |
+| **Rule-based checks** | Code checks for specific things: valid JSON (structured data other software can read), required fields present, numbers match the database, "I don't know" when expected | Instant, deterministic, free | Only catches what you thought to check | Format, safety rules, numeric accuracy |
 | **LLM-as-a-judge** | A second AI model scores answers using your rubric, or picks the better of two answers (pairwise) | Scales to thousands; handles open-ended answers | Has biases (favors longer answers, the first option, its own style); must be checked against humans | Ongoing quality scoring across large test sets |
 | **RAG-specific metrics** | Checks whether the answer is supported by the retrieved documents (**faithfulness**), answers the question (**relevance**), and whether retrieval found the right documents (**context precision and recall**) | Pinpoints *where* a grounded system fails: retrieval or generation | Needs labelled documents and questions | Any system that answers from your data |
-| **Golden datasets** | A fixed set of questions with expected answers, run automatically on every change | Catches regressions before users do | Must be maintained as the product evolves | The "test suite" for prompts, models and data |
-| **Production feedback** | Thumbs up/down, A/B tests, task success, escalations to humans | Measures real-world value | Slow, noisy, after the fact | Validating that offline scores match user experience |
-| **Red-teaming** | Deliberately try to break it: misleading questions, jailbreaks, prompt injection | Finds failures normal tests miss | Needs creativity and ongoing effort | Safety and security before launch |
-| **Public benchmarks** | Standard exams like MMLU that compare models in general | Quick way to shortlist models | Don't reflect *your* data, users or tasks | Early model selection only |
+| **Golden datasets** | A fixed set of questions with expected answers, run automatically on every change | Catches regressions (answers that got worse after a change) before users do | Must be maintained as the product evolves | The "test suite" for prompts, models and data |
+| **Production feedback** | Thumbs up/down, A/B tests (two versions shown to different users, then compared), task success, escalations to humans | Measures real-world value | Slow, noisy, after the fact | Validating that offline scores match user experience |
+| **Red-teaming** | Deliberately try to break it: misleading questions, jailbreaks (tricks to get around safety rules), prompt injection (hidden instructions planted in content the AI reads) | Finds failures normal tests miss | Needs creativity and ongoing effort | Safety and security before launch |
+| **Public benchmarks** | Standard exams like MMLU (multiple-choice questions across 57 subjects) that compare models in general | Quick way to shortlist models | Don't reflect *your* data, users or tasks | Early model selection only |
 
 **How my experiment maps to these:** my three checks were a tiny **human review** with a rubric. "Factual accuracy" is what RAG teams call **faithfulness** (is every claim supported by the source?). "Admits unknowns" is an **abstention** check, which could easily be automated as a **rule-based check**. "Coverage" is a simple form of **completeness**.
 
@@ -283,9 +283,9 @@ Three things stood out:
 
 1. **The length of the answer drives the wait.** The first answer spent about 95% of its time writing. The grounded one was 4× faster mostly because it was short.
 2. **Reuse is automatic and powerful.** In the first session, 404 of 434 input tokens were reused from earlier in the conversation, a technique called **prompt caching**. Only 30 had to be read fresh.
-3. **Small samples mislead.** The reading speed looked slow only because so few new tokens were read that fixed overhead dominated. With long inputs, reading runs in the thousands of tokens per second.
+3. **Small samples mislead.** The reading speed looked slow only because so few new tokens were read that fixed overhead (setup work that takes the same time whatever the input size) dominated. With long inputs, reading runs in the thousands of tokens per second.
 
-<i class="fas fa-building"></i> **To the platform:** these become your service-level metrics. **Time to first token** is what users feel; **streaming** the answer as it's written makes even long answers feel fast. **Answer length** is your biggest lever on both speed and cost, so design prompts and interfaces for concise answers. **Cache hit rate** belongs on your operations dashboard: put the instructions and reference material that every request shares at the *start* of the prompt so they can be reused, and alert when the hit rate drops.
+<i class="fas fa-building"></i> **To the platform:** these become your service-level metrics, the speed and reliability targets you commit to for users. **Time to first token** is what users feel; **streaming** the answer as it's written makes even long answers feel fast. **Answer length** is your biggest lever on both speed and cost, so design prompts and interfaces for concise answers. **Cache hit rate** belongs on your operations dashboard: put the instructions and reference material that every request shares at the *start* of the prompt so they can be reused, and alert when the hit rate drops.
 {: .notice--primary}
 
 ### What I didn't measure (yet), and why
@@ -295,7 +295,7 @@ A good evaluation is as clear about its limits as its results:
 | Metric | What it would tell you | Why not yet |
 |---|---|---|
 | **Latency percentiles (p50 / p95 / p99)** | Typical and worst-case waits. p95 = 95% of requests are faster than this | Needs hundreds of runs, not two |
-| **Concurrent throughput** | Total speed when many users ask at once | One user on a home machine; needs a load test |
+| **Concurrent throughput** | Total speed when many users ask at once | One user on a home machine; needs a load test (simulating many users at once) |
 | **Memory footprint** | How much memory a model needs, which decides what fits | This model is tiny; it matters for large models |
 | **Quantization impact** | How compressing a model changes speed, memory and quality | My next experiment |
 | **Cost per request** | Dollars per answer | Local models have no per-use bill; I'll compare with hosted APIs |
@@ -304,7 +304,7 @@ A good evaluation is as clear about its limits as its results:
 | **Safety and robustness** | Resistance to misleading or malicious prompts | A topic of its own, for when I build agents |
 | **Reliability** | Error rates, timeouts, availability | Matters in production, not a lab |
 
-<i class="fas fa-building"></i> **To the platform:** build an **eval suite**: a fixed set of real test questions, what a good answer looks like for each, and the checks that grade the AI's answers. Treat it like a software test suite: every change to a prompt, model or data source runs against it, and nothing ships if the scores drop. Then put quality scores, **p95 latency** (the response time 95% of requests beat) and **cost per request** on one dashboard, because improving one usually costs you another.
+<i class="fas fa-building"></i> **To the platform:** build an **eval suite**: a fixed set of real test questions, what a good answer looks like for each, and the checks that grade the AI's answers. Treat it like a software test suite: every change to a prompt, model or data source runs against it, and nothing ships if the scores drop. Then put quality scores, **p95 latency** and **cost per request** on one dashboard, because improving one usually costs you another.
 {: .notice--primary}
 
 ## What I'd tell any leader deploying AI on company data
@@ -321,4 +321,4 @@ A good evaluation is as clear about its limits as its results:
 
 ## What's next
 
-Next in **Lab to Platform**: I'll test **consistency**, what happens when you ask the same question repeatedly at different "temperature" settings, and then **prompt caching** on long documents. Real numbers each time.
+Next in **Lab to Platform**: I'll test **consistency**, what happens when you ask the same question repeatedly at different "temperature" settings (a dial for how random the model's word choices are), and then **prompt caching** on long documents. Real numbers each time.
